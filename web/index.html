@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c3453" />
+    <meta
+      name="description"
+      content="Diatinf X: uma rede social para compartilhar ideias com a comunidade Infoweb."
+    />
+    <title>Diatinf X — comunidade em movimento</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Diatinf X, início">
+        <span class="brand-mark" aria-hidden="true">x</span>
+        <span>Diatinf <strong>X</strong></span>
+      </a>
+      <form class="search-form" id="search-form" role="search">
+        <label class="sr-only" for="search-input">Pesquisar publicações</label>
+        <input id="search-input" name="q" type="search" placeholder="Pesquisar na comunidade..." />
+        <button class="search-button" type="submit" aria-label="Pesquisar">⌕</button>
+      </form>
+      <div class="account-area" id="account-area"></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar sidebar-left" aria-label="Navegação principal">
+        <div class="sidebar-profile" id="sidebar-profile"></div>
+        <nav class="main-nav">
+          <button class="nav-link active" type="button" data-view="feed"><span>⌂</span> Início</button>
+          <button class="nav-link" type="button" data-view="mine"><span>▤</span> Minhas publicações</button>
+          <button class="nav-link" type="button" data-view="profile"><span>◎</span> Meu perfil</button>
+        </nav>
+        <button class="button button-primary compose-open" type="button">＋ Nova publicação</button>
+        <p class="sidebar-note">Ideias, projetos e conversas da comunidade Infoweb.</p>
+      </aside>
+
+      <section class="feed-column" aria-live="polite">
+        <div class="feed-heading">
+          <div>
+            <p class="eyebrow">COMUNIDADE INFOWEB</p>
+            <h1 id="page-title">Feed global</h1>
+          </div>
+          <button class="icon-button mobile-compose" type="button" aria-label="Nova publicação">＋</button>
+        </div>
+        <div class="composer-card" id="composer-card">
+          <div class="composer-avatar" id="composer-avatar">?</div>
+          <button class="composer-prompt" id="composer-prompt" type="button">O que está acontecendo?</button>
+          <button class="button button-primary composer-submit" id="composer-submit" type="button">Publicar</button>
+        </div>
+        <div class="feed-status" id="feed-status"></div>
+        <div class="post-list" id="post-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <h2>Nenhuma publicação por aqui</h2>
+          <p>Experimente outra busca ou volte mais tarde para ver as novidades.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar sidebar-right">
+        <section class="community-card">
+          <p class="eyebrow">UM LUGAR PARA COMPARTILHAR</p>
+          <h2>Conhecimento cresce em comunidade.</h2>
+          <p>Converse sobre tecnologia, projetos e tudo que move a Infoweb.</p>
+          <div class="community-colors" aria-label="Paleta visual Diatinf">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </section>
+        <section class="community-card tips-card">
+          <h2>Conversa boa começa com respeito.</h2>
+          <p>Compartilhe ideias, reconheça o trabalho da comunidade e mantenha o espaço acolhedor.</p>
+          <span class="community-tag">#comunidadeinfoweb</span>
+        </section>
+      </aside>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Navegação móvel">
+      <button class="nav-link active" type="button" data-view="feed"><span>⌂</span><small>Início</small></button>
+      <button class="nav-link" type="button" data-view="mine"><span>▤</span><small>Minhas</small></button>
+      <button class="nav-link" type="button" data-view="profile"><span>◎</span><small>Perfil</small></button>
+      <button class="mobile-compose-link" type="button" aria-label="Nova publicação">＋</button>
+    </nav>
+
+    <dialog class="dialog" id="auth-dialog">
+      <form class="dialog-card" id="auth-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        <p class="eyebrow">BEM-VINDA À COMUNIDADE</p>
+        <h2 id="auth-title">Entre no Diatinf X</h2>
+        <p class="dialog-description" id="auth-description">Acesse sua conta para publicar e conversar.</p>
+        <label for="auth-username">Nome de usuário</label>
+        <input id="auth-username" name="username" autocomplete="username" required minlength="3" maxlength="24" />
+        <div class="register-only" hidden>
+          <label for="auth-name">Nome de exibição</label>
+          <input id="auth-name" name="name" autocomplete="name" minlength="2" maxlength="40" />
+        </div>
+        <label for="auth-password">Senha</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" />
+        <p class="form-message" id="auth-message" role="alert"></p>
+        <button class="button button-primary dialog-submit" type="submit">Entrar</button>
+        <button class="text-button" id="auth-mode-toggle" type="button">Ainda não tem conta? Criar conta</button>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="post-dialog">
+      <form class="dialog-card" id="post-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        <p class="eyebrow">NOVA CONVERSA</p>
+        <h2>Compartilhe uma ideia</h2>
+        <label class="sr-only" for="post-text">Texto da publicação</label>
+        <textarea id="post-text" name="text" rows="5" maxlength="280" placeholder="O que você quer compartilhar?" required></textarea>
+        <div class="form-footer"><span class="form-message" id="post-message" role="alert"></span><span id="character-count">0/280</span></div>
+        <button class="button button-primary dialog-submit" type="submit">Publicar</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-footer">Diatinf X <span aria-hidden="true">·</span> Feito para a comunidade Infoweb</footer>
+  </body>
+</html>
